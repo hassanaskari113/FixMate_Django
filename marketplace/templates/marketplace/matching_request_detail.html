@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Request #{{ service_request.id }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Request #{{ service_request.id }}
+    {% if service_request.already_offered %}{% include "partials/_status_badge.html" with label="Offer submitted" kind="info" %}{% endif %}
+  </h1>
+  <a class="btn btn-outline" href="{% url 'matching_requests' %}">&laquo; Matching requests</a>
+</div>
+
+<div class="card">
+  <dl class="detail-list">
+    <dt>Category</dt><dd>{{ service_request.category.name }}</dd>
+    <dt>Description</dt><dd>{{ service_request.description }}</dd>
+    <dt>Budget</dt><dd>{{ service_request.min_budget }} - {{ service_request.max_budget }}</dd>
+    <dt>Needed by</dt><dd>{{ service_request.urgency|date:"d M Y, H:i" }}</dd>
+    <dt>Location</dt><dd>{{ service_request.location }}</dd>
+    <dt>Posted</dt><dd>{{ service_request.created_at|date:"d M Y, H:i" }}</dd>
+  </dl>
+</div>
+
+<h2 class="section-title">Images</h2>
+<div class="image-grid">
+  {% for image in service_request.request_images.all %}
+    <a href="{{ image.image.url }}" target="_blank"><img src="{{ image.image.url }}" alt="Request image"></a>
+  {% empty %}
+    <p class="muted">No images were attached.</p>
+  {% endfor %}
+</div>
+
+<p class="section-title muted">Submitting offers is added in Phase 3.</p>
+{% endblock %}

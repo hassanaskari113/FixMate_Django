@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
-from .models import ProviderProfile, User
+from .models import ProviderProfile, User, VerificationStatus
 
 
 @admin.register(User)
@@ -24,3 +24,14 @@ class ProviderProfileAdmin(admin.ModelAdmin):
     list_filter = ("verification_status",)
     search_fields = ("user__username", "user__email")
     filter_horizontal = ("services", "service_areas")
+    actions = ("approve_providers", "reject_providers")
+
+    @admin.action(description="Approve selected providers")
+    def approve_providers(self, request, queryset):
+        count = queryset.update(verification_status=VerificationStatus.APPROVED)
+        self.message_user(request, f"{count} provider(s) approved.")
+
+    @admin.action(description="Reject selected providers")
+    def reject_providers(self, request, queryset):
+        count = queryset.update(verification_status=VerificationStatus.REJECTED)
+        self.message_user(request, f"{count} provider(s) rejected.")

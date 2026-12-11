@@ -1,11 +1,37 @@
 {% extends "base.html" %}
 {% block title %}Customer Dashboard{% endblock %}
 {% block content %}
-<h1>Welcome, {{ user.first_name|default:user.username }}</h1>
-<div class="grid grid-3">
-  <div class="card"><h3>My requests</h3><p class="muted">Coming in Phase 2.</p></div>
-  <div class="card"><h3>My bookings</h3><p class="muted">Coming in Phase 3.</p></div>
-  <div class="card"><h3>My reviews</h3><p class="muted">Coming in Phase 4.</p></div>
+<div class="page-header">
+  <h1>Welcome, {{ user.first_name|default:user.username }}</h1>
+  <a class="btn" href="{% url 'request_create' %}">+ New request</a>
 </div>
-<p class="section-title"><a href="{% url 'categories' %}">Browse services</a></p>
+
+<div class="grid grid-3">
+  <div class="card"><h3>Total requests</h3><p class="stat">{{ total_requests }}</p></div>
+  <div class="card"><h3>Open requests</h3><p class="stat">{{ open_requests }}</p></div>
+  <div class="card"><h3>Bookings and reviews</h3><p class="muted">Coming in Phases 3 and 4.</p></div>
+</div>
+
+<h2 class="section-title">Recent requests</h2>
+{% if recent_requests %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Category</th><th>Needed by</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for r in recent_requests %}
+          <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.category.name }}</td>
+            <td>{{ r.urgency|date:"d M Y, H:i" }}</td>
+            <td>{% include "partials/_request_status_badge.html" %}</td>
+            <td><a href="{% url 'request_detail' r.pk %}">View</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p><a href="{% url 'my_requests' %}">See all requests &raquo;</a></p>
+{% else %}
+  <div class="empty-state">You have no requests yet.</div>
+{% endif %}
 {% endblock %}

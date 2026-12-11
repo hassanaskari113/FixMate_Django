@@ -1,7 +1,9 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
-from .models import User
+from catalog.models import Service, ServiceArea
+
+from .models import ProviderProfile, User
 from .validators import PROFILE_MAX_MB, check_image
 
 
@@ -46,3 +48,33 @@ class ProfileForm(UserFieldsCleanMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._mark_picture_for_preview()
+
+
+# ---------- Phase 2: provider profile ----------
+class ServiceChoiceField(forms.ModelMultipleChoiceField):
+    def label_from_instance(self, obj):
+        return f"{obj.name} ({obj.category.name})"  # show the category next to each service
+
+
+class AreaChoiceField(forms.ModelMultipleChoiceField):
+    def label_from_instance(self, obj):
+        return obj.name  # show the area name instead of "ServiceArea object (5)"
+
+
+class ProviderProfileForm(forms.ModelForm):
+    services = ServiceChoiceField(
+        queryset=Service.objects.select_related("category").order_by("category__name", "name"),
+        widget=forms.CheckboxSelectMultiple,
+        help_text="Choose every service you offer.",
+    )
+    service_areas = AreaChoiceField(
+        queryset=ServiceArea.objects.order_by("name"),
+        widget=forms.CheckboxSelectMultiple,
+        help_text="Choose every area you travel to.",
+    )
+
+    class Meta:
+        model = ProviderProfile
+        fields = ("bio", "experience", "services", "service_areas")
+        widgets = {"bio": forms.Textarea(attrs={"rows": 4})}
+        labels = {"experience": "Years of experience"}

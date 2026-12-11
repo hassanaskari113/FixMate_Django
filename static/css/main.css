@@ -115,3 +115,17 @@ th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--
   .hero h1 { font-size: 1.6rem; }
   .navbar-inner { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Phase 2 additions ---------- */
+.page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.page-header h1 { margin: 0; }
+.stat { font-size: 2rem; font-weight: 700; color: var(--primary); margin: 0; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.detail-list { display: grid; grid-template-columns: 160px 1fr; gap: .5rem 1rem; margin: 0; }
+.detail-list dt { font-weight: 600; color: var(--muted); }
+.detail-list dd { margin: 0; white-space: pre-line; }
+.image-grid { display: flex; flex-wrap: wrap; gap: .75rem; }
+.image-grid img { width: 160px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+.checkbox-list { margin: 0; }
+form ul[id] { list-style: none; padding: 0; margin: 0; }
+form ul[id] li label { display: flex; gap: .5rem; align-items: center; font-weight: normal; }

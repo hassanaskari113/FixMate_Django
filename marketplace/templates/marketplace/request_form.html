@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}New Request{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <h1>Post a service request</h1>
+  <form method="post" enctype="multipart/form-data" data-loading>
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit" class="btn">Post request</button>
+    <a class="btn btn-outline" href="{% url 'my_requests' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

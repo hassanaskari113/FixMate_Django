@@ -1,8 +1,13 @@
 from django.contrib import admin
 
 from .models import (
-    Booking, Offer, RequestImage, Review, ReviewImage, ServiceRequest,
+    Booking, Offer, RequestImage, RequestStatus, Review, ReviewImage, ServiceRequest,
 )
+
+
+class RequestImageInline(admin.TabularInline):
+    model = RequestImage
+    extra = 0
 
 
 @admin.register(ServiceRequest)
@@ -10,6 +15,14 @@ class ServiceRequestAdmin(admin.ModelAdmin):
     list_display = ("id", "customer", "category", "status", "urgency")
     list_filter = ("status", "category")
     search_fields = ("description", "location", "customer__username")
+    inlines = (RequestImageInline,)
+    actions = ("expire_requests",)
+
+    @admin.action(description="Expire selected requests")
+    def expire_requests(self, request, queryset):
+        # only Open requests can expire; Closed ones already have a booking
+        count = queryset.filter(status=RequestStatus.OPEN).update(status=RequestStatus.EXPIRED)
+        self.message_user(request, f"{count} request(s) expired.")
 
 
 @admin.register(RequestImage)

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Verification Status{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <h1>Verification status</h1>
+  {% if not profile %}
+    <div class="empty-state">
+      <p>You have not created a provider profile yet.</p>
+      <a class="btn" href="{% url 'provider_profile_edit' %}">Create profile</a>
+    </div>
+  {% else %}
+    <p>
+      {% if profile.verification_status == 'A' %}
+        {% include "partials/_status_badge.html" with label="Approved" kind="success" %}
+      {% elif profile.verification_status == 'R' %}
+        {% include "partials/_status_badge.html" with label="Rejected" kind="danger" %}
+      {% else %}
+        {% include "partials/_status_badge.html" with label="Pending" kind="warning" %}
+      {% endif %}
+    </p>
+    {% if profile.verification_status == 'A' %}
+      <p>Your profile is approved. You can now see matching requests.</p>
+      <a class="btn" href="{% url 'matching_requests' %}">View matching requests</a>
+    {% elif profile.verification_status == 'R' %}
+      <p>Your profile was rejected. Update it and it will be reviewed again.</p>
+      <a class="btn" href="{% url 'provider_profile_edit' %}">Edit profile</a>
+    {% else %}
+      <p>Your profile is waiting for admin review.</p>
+      <a class="btn btn-outline" href="{% url 'provider_profile_edit' %}">Edit profile</a>
+    {% endif %}
+    <h3>Your details</h3>
+    <p><strong>Experience:</strong> {{ profile.experience }} year(s)</p>
+    <p><strong>Services:</strong> {% for s in profile.services.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}none{% endfor %}</p>
+    <p><strong>Areas:</strong> {% for a in profile.service_areas.all %}{{ a.name }}{% if not forloop.last %}, {% endif %}{% empty %}none{% endfor %}</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -4,10 +4,11 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
 from django.shortcuts import redirect
 from django.urls import reverse, reverse_lazy
-from django.views.generic import CreateView, UpdateView
+from django.views.generic import CreateView, TemplateView, UpdateView
 
-from .forms import LoginForm, ProfileForm, RegisterForm
-from .models import RoleStatus, User
+from .forms import LoginForm, ProfileForm, ProviderProfileForm, RegisterForm
+from .mixins import ProviderRequiredMixin
+from .models import ProviderProfile, RoleStatus, User, VerificationStatus
 
 
 def dashboard_url_for(user):
@@ -58,3 +59,36 @@ class ProfileView(LoginRequiredMixin, UpdateView):
     def form_valid(self, form):
         messages.success(self.request, "Profile updated.")
         return super().form_valid(form)
+
+
+# ---------- Phase 2: provider profile ----------
+class ProviderProfileEditView(ProviderRequiredMixin, UpdateView):
+    """One view for both 'create' and 'edit': get_object returns the provider's own
+    profile, or a fresh unsaved one if they have none yet."""
+    form_class = ProviderProfileForm
+    template_name = "accounts/provider_profile_form.html"
+    success_url = reverse_lazy("verification_status")
+
+    def get_object(self, queryset=None):
+        profile = ProviderProfile.objects.filter(user=self.request.user).first()
+        return profile or ProviderProfile(user=self.request.user)  # always my own profile
+
+    def form_valid(self, form):
+        profile = form.save(commit=False)
+        profile.user = self.request.user
+        # a rejected provider who edits goes back into the review queue
+        if profile.pk and profile.verification_status == VerificationStatus.REJECTED:
+            profile.verification_status = VerificationStatus.PENDING
+        profile.save()
+        form.save_m2m()  # services and areas are saved after the profile row exists
+        messages.success(self.request, "Provider profile saved. An admin will review it.")
+        return redirect(self.success_url)
+
+
+class VerificationStatusView(ProviderRequiredMixin, TemplateView):
+    template_name = "accounts/verification_status.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["profile"] = ProviderProfile.objects.filter(user=self.request.user).first()
+        return context

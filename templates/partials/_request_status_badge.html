@@ -1,0 +1,8 @@
+{# usage: {% include "partials/_request_status_badge.html" with r=service_request %} #}
+{% if r.status == 'O' %}
+  {% include "partials/_status_badge.html" with label=r.get_status_display kind="success" %}
+{% elif r.status == 'E' %}
+  {% include "partials/_status_badge.html" with label=r.get_status_display kind="danger" %}
+{% else %}
+  {% include "partials/_status_badge.html" with label=r.get_status_display kind="muted" %}
+{% endif %}

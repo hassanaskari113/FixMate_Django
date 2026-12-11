@@ -1,10 +1,60 @@
 {% extends "base.html" %}
 {% block title %}Provider Dashboard{% endblock %}
 {% block content %}
-<h1>Welcome, {{ user.first_name|default:user.username }}</h1>
-<div class="grid grid-3">
-  <div class="card"><h3>Profile and verification</h3><p class="muted">Coming in Phase 2.</p></div>
-  <div class="card"><h3>Matching requests</h3><p class="muted">Coming in Phase 2.</p></div>
-  <div class="card"><h3>My offers and bookings</h3><p class="muted">Coming in Phase 3.</p></div>
-</div>
+<div class="page-header"><h1>Welcome, {{ user.first_name|default:user.username }}</h1></div>
+
+{% if not profile %}
+  <div class="empty-state">
+    <p>Create your provider profile to start receiving requests.</p>
+    <a class="btn" href="{% url 'provider_profile_edit' %}">Create profile</a>
+  </div>
+{% else %}
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>Verification</h3>
+      {% if profile.verification_status == 'A' %}
+        {% include "partials/_status_badge.html" with label="Approved" kind="success" %}
+      {% elif profile.verification_status == 'R' %}
+        {% include "partials/_status_badge.html" with label="Rejected" kind="danger" %}
+      {% else %}
+        {% include "partials/_status_badge.html" with label="Pending" kind="warning" %}
+      {% endif %}
+      <p><a href="{% url 'verification_status' %}">View details</a></p>
+    </div>
+    <div class="card">
+      <h3>Matching requests</h3>
+      {% if profile.verification_status == 'A' %}
+        <p class="stat">{{ matching_count }}</p>
+      {% else %}
+        <p class="muted">Available after admin approval.</p>
+      {% endif %}
+    </div>
+    <div class="card"><h3>Offers and bookings</h3><p class="muted">Coming in Phase 3.</p></div>
+  </div>
+
+  {% if profile.verification_status == 'A' %}
+    <h2 class="section-title">Newest matching requests</h2>
+    {% if recent_matching %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Category</th><th>Budget</th><th>Needed by</th><th></th></tr></thead>
+          <tbody>
+            {% for r in recent_matching %}
+              <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.category.name }}</td>
+                <td>{{ r.min_budget }} - {{ r.max_budget }}</td>
+                <td>{{ r.urgency|date:"d M Y, H:i" }}</td>
+                <td><a href="{% url 'matching_request_detail' r.pk %}">View</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p><a href="{% url 'matching_requests' %}">See all matching requests &raquo;</a></p>
+    {% else %}
+      <div class="empty-state">No matching requests right now.</div>
+    {% endif %}
+  {% endif %}
+{% endif %}
 {% endblock %}
