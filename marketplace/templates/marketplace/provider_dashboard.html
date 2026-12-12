@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load rating_tags %}
 {% block title %}Provider Dashboard{% endblock %}
 {% block content %}
 <div class="page-header"><h1>Welcome, {{ user.first_name|default:user.username }}</h1></div>
@@ -29,12 +30,22 @@
         <p class="muted">Available after admin approval.</p>
       {% endif %}
     </div>
-        <div class="card">
+    <div class="card">
       <h3>Offers and bookings</h3>
       <p><span class="stat">{{ pending_offers }}</span> pending offer{{ pending_offers|pluralize }}
          &middot; <a href="{% url 'my_offers' %}">My offers</a></p>
       <p><span class="stat">{{ confirmed_bookings }}</span> confirmed booking{{ confirmed_bookings|pluralize }}
          &middot; <a href="{% url 'provider_bookings' %}">My bookings</a></p>
+    </div>
+    <div class="card">
+      <h3>Your rating</h3>
+      {% if rating.count %}
+        <p><span class="stars">{{ rating.average|stars }}</span> <span class="stat">{{ rating.average|floatformat:1 }}</span></p>
+        <p class="muted">{{ rating.count }} review{{ rating.count|pluralize }}
+          &middot; <a href="{% url 'provider_detail' profile.pk %}">See reviews</a></p>
+      {% else %}
+        <p class="muted">No reviews yet. They appear after customers complete and review a job.</p>
+      {% endif %}
     </div>
   </div>
 
