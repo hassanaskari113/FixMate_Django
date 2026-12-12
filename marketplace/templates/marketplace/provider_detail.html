@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load rating_tags %}
+{% block title %}{{ provider.user.username }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ provider.user.get_full_name|default:provider.user.username }}</h1>
+  <a class="btn btn-outline" href="javascript:history.back()">&laquo; Back</a>
+</div>
+
+<div class="card">
+  <dl class="detail-list">
+    <dt>Rating</dt>
+    <dd>
+      {% if summary.count %}
+        <span class="stars">{{ summary.average|stars }}</span>
+        {{ summary.average|floatformat:1 }} out of 5 ({{ summary.count }} review{{ summary.count|pluralize }})
+      {% else %}<span class="muted">No reviews yet</span>{% endif %}
+    </dd>
+    <dt>Experience</dt><dd>{{ provider.experience }} year{{ provider.experience|pluralize }}</dd>
+    <dt>About</dt><dd>{{ provider.bio|default:"No bio provided." }}</dd>
+    <dt>Services</dt><dd>{% for s in provider.services.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}</dd>
+    <dt>Areas</dt><dd>{% for a in provider.service_areas.all %}{{ a.name }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}</dd>
+  </dl>
+</div>
+
+<h2 class="section-title">Reviews</h2>
+{% for review in reviews %}
+  {% include "marketplace/_review_card.html" with review=review %}
+{% empty %}
+  <div class="empty-state">This provider has no reviews yet.</div>
+{% endfor %}
+{% endblock %}

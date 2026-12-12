@@ -1,0 +1,17 @@
+{% load rating_tags %}
+{# usage: {% include "marketplace/_review_card.html" with review=review %} #}
+<div class="card review-card">
+  <p><span class="stars" aria-label="{{ review.rating }} out of 5">{{ review.rating|stars }}</span>
+     <strong>{{ review.rating }}/5</strong>
+     <span class="muted">&middot; {{ review.created_at|date:"d M Y" }}</span></p>
+  <p>{{ review.text|linebreaksbr }}</p>
+  {% with images=review.review_images.all %}
+    {% if images %}
+      <div class="image-grid">
+        {% for img in images %}
+          <a href="{{ img.image.url }}" target="_blank"><img src="{{ img.image.url }}" alt="Review image"></a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+</div>

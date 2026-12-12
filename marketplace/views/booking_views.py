@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.views import View
 from django.views.generic import DetailView, FormView, ListView
+from ..models import BookingStatus, Review
 
 from accounts.mixins import (
     CustomerOrProviderRequiredMixin, CustomerRequiredMixin, ProviderRequiredMixin,
@@ -27,6 +28,12 @@ class BookingDetailView(CustomerOrProviderRequiredMixin, DetailView):
         context["service_request"] = booking.offer.service_request
         context["is_customer"] = booking.offer.service_request.customer_id == self.request.user.pk
         context["is_confirmed"] = booking.status == BookingStatus.CONFIRMED
+        review = Review.objects.filter(booking=booking).prefetch_related("review_images").first()
+        context["review"] = review
+        # only the customer, only after completion, only once
+        context["can_review"] = (
+            context["is_customer"] and booking.status == BookingStatus.COMPLETED and review is None
+        )
         return context
 
 

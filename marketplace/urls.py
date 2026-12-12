@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import booking_views, dashboard_views, offer_views, request_views
+from .views import booking_views, dashboard_views, offer_views, request_views, review_views
 
 urlpatterns = [
     # dashboards
@@ -12,10 +12,10 @@ urlpatterns = [
     # provider: matching requests
     path("provider/requests/", offer_views.MatchingRequestsListView.as_view(), name="matching_requests"),
     path("provider/requests/<int:pk>/", offer_views.MatchingRequestDetailView.as_view(), name="matching_request_detail"),
-        # provider: offers
+    # provider: offers
     path("provider/requests/<int:pk>/offer/", offer_views.OfferCreateView.as_view(), name="offer_create"),
     path("provider/offers/", offer_views.MyOffersListView.as_view(), name="my_offers"),
-        # customer: act on offers
+    # customer: act on offers
     path("customer/offers/<int:pk>/reject/", offer_views.OfferRejectView.as_view(), name="offer_reject"),
     path("customer/offers/<int:pk>/accept/", offer_views.OfferAcceptView.as_view(), name="offer_accept"),
     # bookings (both roles)
@@ -24,4 +24,9 @@ urlpatterns = [
     path("bookings/<int:pk>/complete/", booking_views.BookingCompleteView.as_view(), name="booking_complete"),
     path("customer/bookings/", booking_views.CustomerBookingsListView.as_view(), name="customer_bookings"),
     path("provider/bookings/", booking_views.ProviderBookingsListView.as_view(), name="provider_bookings"),
+    # reviews and provider pages
+    path("bookings/<int:pk>/review/", review_views.ReviewCreateView.as_view(), name="review_create"),
+    path("providers/<int:pk>/", review_views.ProviderDetailView.as_view(), name="provider_detail"),
+    # staff statistics
+    path("dashboard/stats/", dashboard_views.StaffStatsView.as_view(), name="staff_stats"),
 ]

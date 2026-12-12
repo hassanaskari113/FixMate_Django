@@ -1,10 +1,12 @@
 from django.views.generic import TemplateView
 
-from accounts.mixins import CustomerRequiredMixin, ProviderRequiredMixin
+from accounts.mixins import CustomerRequiredMixin, ProviderRequiredMixin, StaffRequiredMixin
 from accounts.models import ProviderProfile, VerificationStatus
 
 from ..models import Booking, BookingStatus, Offer, OfferStatus, RequestStatus, ServiceRequest
 from ..services.matching import matching_requests_for
+from ..services.reviews import rating_summary
+from ..services.stats import platform_stats
 
 
 # The mixin comes FIRST so its role check runs before the view's own logic
@@ -48,4 +50,15 @@ class ProviderDashboardView(ProviderRequiredMixin, TemplateView):
         context["confirmed_bookings"] = Booking.objects.filter(
             offer__service_provider__user=user, status=BookingStatus.CONFIRMED
         ).count()
+        context["rating"] = rating_summary(profile) if profile else None
+        return context
+
+
+class StaffStatsView(StaffRequiredMixin, TemplateView):
+    """Staff-only statistics. The numbers come from services/stats.py."""
+    template_name = "marketplace/staff_stats.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["stats"] = platform_stats()
         return context
