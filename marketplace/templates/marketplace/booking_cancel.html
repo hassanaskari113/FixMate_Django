@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Cancel Booking{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <h1>Cancel booking #{{ booking.id }}</h1>
+  <p class="muted">
+    {{ booking.offer.service_request.category.name }} on {{ booking.scheduled_time|date:"d M Y, H:i" }}
+    for {{ booking.final_price }}
+  </p>
+  <form method="post" data-loading>
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit" class="btn btn-danger">Cancel booking</button>
+    <a class="btn btn-outline" href="{% url 'booking_detail' booking.pk %}">Keep booking</a>
+  </form>
+</div>
+{% endblock %}

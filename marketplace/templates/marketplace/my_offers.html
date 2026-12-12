@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}My Offers{% endblock %}
+{% block content %}
+<div class="page-header"><h1>My offers</h1></div>
+
+{% if offers %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Request</th><th>Category</th><th>My price</th><th>Arrival</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for offer in offers %}
+          <tr>
+            <td>#{{ offer.service_request_id }}</td>
+            <td>{{ offer.service_request.category.name }}</td>
+            <td>{{ offer.price }}</td>
+            <td>{{ offer.arrival_time|date:"d M Y, H:i" }}</td>
+            <td>{% include "partials/_offer_status_badge.html" with offer=offer %}</td>
+            <td>
+              {% if offer.status == 'A' and offer.booking %}
+                <a href="{% url 'booking_detail' offer.booking.pk %}">View booking</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/_pagination.html" %}
+{% else %}
+  <div class="empty-state">
+    <p>You have not submitted any offers yet.</p>
+    <a class="btn" href="{% url 'matching_requests' %}">Browse matching requests</a>
+  </div>
+{% endif %}
+{% endblock %}

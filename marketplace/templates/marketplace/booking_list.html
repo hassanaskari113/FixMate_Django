@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<div class="page-header"><h1>My bookings</h1></div>
+
+{% if bookings %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Service</th>
+          <th>{% if is_customer %}Provider{% else %}Customer{% endif %}</th>
+          <th>Scheduled</th><th>Price</th><th>Status</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for booking in bookings %}
+          <tr>
+            <td>{{ booking.id }}</td>
+            <td>{{ booking.offer.service_request.category.name }}</td>
+            <td>
+              {% if is_customer %}
+                {{ booking.offer.service_provider.user.get_full_name|default:booking.offer.service_provider.user.username }}
+              {% else %}
+                {{ booking.offer.service_request.customer.get_full_name|default:booking.offer.service_request.customer.username }}
+              {% endif %}
+            </td>
+            <td>{{ booking.scheduled_time|date:"d M Y, H:i" }}</td>
+            <td>{{ booking.final_price }}</td>
+            <td>{% include "partials/_booking_status_badge.html" with booking=booking %}</td>
+            <td><a href="{% url 'booking_detail' booking.pk %}">View</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/_pagination.html" %}
+{% else %}
+  <div class="empty-state">
+    <p>You have no bookings yet.</p>
+    {% if is_customer %}
+      <p class="muted">A booking is created when you accept an offer on one of your requests.</p>
+    {% else %}
+      <p class="muted">A booking is created when a customer accepts one of your offers.</p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

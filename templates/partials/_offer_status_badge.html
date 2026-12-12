@@ -1,0 +1,10 @@
+{# usage: {% include "partials/_offer_status_badge.html" with offer=offer %} #}
+{% if offer.status == 'A' %}
+  {% include "partials/_status_badge.html" with label=offer.get_status_display kind="success" %}
+{% elif offer.status == 'P' %}
+  {% include "partials/_status_badge.html" with label=offer.get_status_display kind="warning" %}
+{% elif offer.status == 'R' %}
+  {% include "partials/_status_badge.html" with label=offer.get_status_display kind="danger" %}
+{% else %}
+  {% include "partials/_status_badge.html" with label=offer.get_status_display kind="muted" %}
+{% endif %}

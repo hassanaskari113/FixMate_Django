@@ -27,5 +27,49 @@
 </div>
 
 <h2 class="section-title">Offers</h2>
-<div class="empty-state">Offers from providers will appear here (added in Phase 3).</div>
+{% if offers %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Provider</th><th>Experience</th><th>Price</th><th>Arrival</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for offer in offers %}
+          <tr>
+            <td>{{ offer.service_provider.user.get_full_name|default:offer.service_provider.user.username }}</td>
+            <td>{{ offer.service_provider.experience }} yr</td>
+            <td>{{ offer.price }}</td>
+            <td>{{ offer.arrival_time|date:"d M Y, H:i" }}</td>
+            <td>{% include "partials/_offer_status_badge.html" with offer=offer %}</td>
+            <td>
+              {% if offer.status == 'A' and offer.booking %}
+                <a href="{% url 'booking_detail' offer.booking.pk %}">View booking</a>
+              {% endif %}
+              {% if offer.status == 'P' and service_request.status == 'O' %}
+                <form method="post" action="{% url 'offer_accept' offer.pk %}" class="inline-form"
+                      data-confirm="Accept this offer? All other offers will be rejected.">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-small">Accept</button>
+                </form>
+                <form method="post" action="{% url 'offer_reject' offer.pk %}" class="inline-form"
+                      data-confirm="Reject this offer?">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger btn-small">Reject</button>
+                </form>
+              {% endif %}
+                <form method="post" action="{% url 'offer_reject' offer.pk %}" class="inline-form"
+                      data-confirm="Reject this offer?">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger btn-small">Reject</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-state">No offers yet. Matching providers will see your request and can send offers.</div>
+{% endif %}
 {% endblock %}

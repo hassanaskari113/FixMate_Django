@@ -7,6 +7,9 @@ from .models import Service, ServiceArea, ServiceCategory
 class ServiceCategoryAdmin(admin.ModelAdmin):
     list_display = ("name", "created_at")
     search_fields = ("name",)
+    def __str__(self):
+        return self.name
+
 
 
 @admin.register(Service)

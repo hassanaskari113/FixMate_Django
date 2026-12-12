@@ -8,6 +8,9 @@ class ServiceCategory(models.Model):
     class Meta:
         ordering = ("id",)
 
+    def __str__(self):
+        return self.name
+
 
 class Service(models.Model):
     name = models.CharField(max_length=50, unique=True)
@@ -19,6 +22,9 @@ class Service(models.Model):
     class Meta:
         ordering = ("id",)
 
+    def __str__(self):
+        return f"{self.name} ({self.category.name})"
+
 
 class ServiceArea(models.Model):
     name = models.CharField(max_length=50, unique=True)
@@ -26,3 +32,6 @@ class ServiceArea(models.Model):
 
     class Meta:
         ordering = ("id",)
+
+    def __str__(self):
+        return self.name

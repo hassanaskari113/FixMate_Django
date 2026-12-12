@@ -29,7 +29,13 @@
         <p class="muted">Available after admin approval.</p>
       {% endif %}
     </div>
-    <div class="card"><h3>Offers and bookings</h3><p class="muted">Coming in Phase 3.</p></div>
+        <div class="card">
+      <h3>Offers and bookings</h3>
+      <p><span class="stat">{{ pending_offers }}</span> pending offer{{ pending_offers|pluralize }}
+         &middot; <a href="{% url 'my_offers' %}">My offers</a></p>
+      <p><span class="stat">{{ confirmed_bookings }}</span> confirmed booking{{ confirmed_bookings|pluralize }}
+         &middot; <a href="{% url 'provider_bookings' %}">My bookings</a></p>
+    </div>
   </div>
 
   {% if profile.verification_status == 'A' %}

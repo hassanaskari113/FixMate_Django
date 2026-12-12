@@ -1,8 +1,9 @@
 from django.contrib import admin
 
 from .models import (
-    Booking, Offer, RequestImage, RequestStatus, Review, ReviewImage, ServiceRequest,
+    Booking, Offer, RequestImage, Review, ReviewImage, ServiceRequest,
 )
+from .services.offers import expire_requests
 
 
 class RequestImageInline(admin.TabularInline):
@@ -20,8 +21,8 @@ class ServiceRequestAdmin(admin.ModelAdmin):
 
     @admin.action(description="Expire selected requests")
     def expire_requests(self, request, queryset):
-        # only Open requests can expire; Closed ones already have a booking
-        count = queryset.filter(status=RequestStatus.OPEN).update(status=RequestStatus.EXPIRED)
+        # Open requests expire together with their Pending offers (see services/offers.py)
+        count = expire_requests(queryset)
         self.message_user(request, f"{count} request(s) expired.")
 
 
@@ -31,15 +32,26 @@ class RequestImageAdmin(admin.ModelAdmin):
     search_fields = ("request__description",)
 
 
+class ViewOnlyAdmin(admin.ModelAdmin):
+    """Offers and bookings follow strict rules (accept, cancel...), so staff can look but not edit."""
+    list_select_related = True
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
 @admin.register(Offer)
-class OfferAdmin(admin.ModelAdmin):
-    list_display = ("id", "service_request", "service_provider", "price", "status")
+class OfferAdmin(ViewOnlyAdmin):
+    list_display = ("id", "service_request", "service_provider", "price", "arrival_time", "status")
     list_filter = ("status",)
     search_fields = ("service_provider__user__username",)
 
 
 @admin.register(Booking)
-class BookingAdmin(admin.ModelAdmin):
+class BookingAdmin(ViewOnlyAdmin):
     list_display = ("id", "offer", "scheduled_time", "final_price", "status")
     list_filter = ("status",)
     search_fields = ("offer__service_provider__user__username",)

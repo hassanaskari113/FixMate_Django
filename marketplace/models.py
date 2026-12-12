@@ -29,6 +29,9 @@ class ServiceRequest(models.Model):
     class Meta:
         ordering = ("id",)
 
+    def __str__(self):
+        return f"Request #{self.pk} - {self.category.name} ({self.customer.username})"
+
 
 class RequestImage(models.Model):
     image = models.ImageField(upload_to="request_images/")
@@ -36,6 +39,9 @@ class RequestImage(models.Model):
         ServiceRequest, on_delete=models.CASCADE, related_name="request_images"
     )
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Image #{self.pk} for request #{self.request_id}"
 
 
 # ---------- Offer ----------
@@ -72,6 +78,9 @@ class Offer(models.Model):
         )
         ordering = ("id",)
 
+    def __str__(self):
+        return f"Offer #{self.pk} by {self.service_provider.user.username} on request #{self.service_request_id}"
+
 
 # ---------- Booking ----------
 class BookingStatus(models.TextChoices):
@@ -98,6 +107,9 @@ class Booking(models.Model):
         )
         ordering = ("id",)
 
+    def __str__(self):
+        return f"Booking #{self.pk} (offer #{self.offer_id})"
+
 
 # ---------- Review ----------
 class Review(models.Model):
@@ -115,6 +127,9 @@ class Review(models.Model):
         )
         ordering = ("id",)
 
+    def __str__(self):
+        return f"Review #{self.pk} - {self.rating}/5 for booking #{self.booking_id}"
+
 
 class ReviewImage(models.Model):
     image = models.ImageField(upload_to="review_images/")
@@ -122,3 +137,6 @@ class ReviewImage(models.Model):
         Review, on_delete=models.CASCADE, related_name="review_images"
     )
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Image #{self.pk} for review #{self.review_id}"

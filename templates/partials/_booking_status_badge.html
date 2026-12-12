@@ -1,0 +1,8 @@
+{# usage: {% include "partials/_booking_status_badge.html" with booking=booking %} #}
+{% if booking.status == 'CONF' %}
+  {% include "partials/_status_badge.html" with label=booking.get_status_display kind="info" %}
+{% elif booking.status == 'COMP' %}
+  {% include "partials/_status_badge.html" with label=booking.get_status_display kind="success" %}
+{% else %}
+  {% include "partials/_status_badge.html" with label=booking.get_status_display kind="danger" %}
+{% endif %}

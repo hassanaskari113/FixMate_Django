@@ -28,5 +28,11 @@
   {% endfor %}
 </div>
 
-<p class="section-title muted">Submitting offers is added in Phase 3.</p>
+<div class="section-title">
+  {% if service_request.already_offered %}
+    <a class="btn btn-outline" href="{% url 'my_offers' %}">You already made an offer - view my offers</a>
+  {% else %}
+    <a class="btn" href="{% url 'offer_create' service_request.pk %}">Submit an offer</a>
+  {% endif %}
+</div>
 {% endblock %}

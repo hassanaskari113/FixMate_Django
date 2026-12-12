@@ -9,7 +9,13 @@
         {% if user.is_staff %}
           <a href="{% url 'admin:index' %}">Admin</a>
         {% elif user.role == 'P' %}
-          <a href="{% url 'provider_dashboard' %}">Dashboard</a>
+       
+          {% if user.provider_profile.verification_status == 'A' %}
+            <a href="{% url 'matching_requests' %}">Matching requests</a>
+            <a href="{% url 'my_offers' %}">My offers</a>
+          {% endif %}
+          <a href="{% url 'provider_bookings' %}">My bookings</a>
+          <a href="{% url 'verification_status' %}">Verification</a>
           {% if user.provider_profile.verification_status == 'A' %}
             <a href="{% url 'matching_requests' %}">Matching requests</a>
           {% endif %}
@@ -18,6 +24,7 @@
           <a href="{% url 'customer_dashboard' %}">Dashboard</a>
           <a href="{% url 'request_create' %}">New request</a>
           <a href="{% url 'my_requests' %}">My requests</a>
+          <a href="{% url 'customer_bookings' %}">My bookings</a>
         {% endif %}
         <a href="{% url 'profile' %}">Profile</a>
         <!-- Django 5: logout must be a POST form -->

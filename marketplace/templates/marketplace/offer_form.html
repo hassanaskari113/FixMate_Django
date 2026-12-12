@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Submit Offer{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <h1>Offer for request #{{ service_request.id }}</h1>
+  <p class="muted">
+    {{ service_request.category.name }} &middot; budget {{ service_request.min_budget }} - {{ service_request.max_budget }}
+    &middot; needed by {{ service_request.urgency|date:"d M Y, H:i" }}
+  </p>
+
+  {% if service_request.already_offered %}
+    <div class="alert alert-info">You have already submitted an offer for this request.</div>
+    <a class="btn btn-outline" href="{% url 'my_offers' %}">See my offers</a>
+  {% else %}
+    <form method="post" data-loading>
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button type="submit" class="btn">Submit offer</button>
+      <a class="btn btn-outline" href="{% url 'matching_request_detail' service_request.pk %}">Cancel</a>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

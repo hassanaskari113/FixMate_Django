@@ -9,7 +9,7 @@ from accounts.mixins import CustomerRequiredMixin
 
 from ..forms.request_forms import ServiceRequestForm
 from ..models import ServiceRequest
-
+from ..services.offers import offers_for_request    
 
 class RequestCreateView(CustomerRequiredMixin, CreateView):
     form_class = ServiceRequestForm
@@ -49,3 +49,7 @@ class RequestDetailView(CustomerRequiredMixin, DetailView):
             ServiceRequest.objects.select_related("category"),
             pk=self.kwargs["pk"], customer=self.request.user,
         )
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["offers"] = offers_for_request(self.object)
+        return context
