@@ -42,3 +42,11 @@ class CustomerOrProviderRequiredMixin(UserPassesTestMixin):
             user.is_authenticated and not user.is_staff
             and user.role in (RoleStatus.CUSTOMER, RoleStatus.PROVIDER)
         )
+
+class StaffRequiredMixin(UserPassesTestMixin):
+    """Staff-only pages (identified by is_staff, never by role).
+    Anonymous users are sent to login; logged-in non-staff users get a 403."""
+
+    def test_func(self):
+        user = self.request.user
+        return user.is_authenticated and user.is_staff

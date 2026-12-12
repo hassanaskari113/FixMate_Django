@@ -57,11 +57,17 @@ class BookingAdmin(ViewOnlyAdmin):
     search_fields = ("offer__service_provider__user__username",)
 
 
+class ReviewImageInline(admin.TabularInline):
+    model = ReviewImage
+    extra = 0
+
+
 @admin.register(Review)
 class ReviewAdmin(admin.ModelAdmin):
     list_display = ("id", "booking", "rating", "created_at")
     list_filter = ("rating",)
     search_fields = ("text",)
+    inlines = (ReviewImageInline,)
 
 
 @admin.register(ReviewImage)

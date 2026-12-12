@@ -15,7 +15,7 @@ def dashboard_url_for(user):
     """Where each kind of user lands after login. Staff is decided by is_staff, not role.
     Only URL *names* are used, so accounts never imports from marketplace."""
     if user.is_staff:
-        return reverse("admin:index")  # becomes staff_stats in Phase 4
+        return reverse("staff_stats")      
     if user.role == RoleStatus.PROVIDER:
         return reverse("provider_dashboard")
     return reverse("customer_dashboard")

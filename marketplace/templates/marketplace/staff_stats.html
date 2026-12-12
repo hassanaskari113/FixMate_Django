@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Platform statistics</h1>
+  <a class="btn btn-outline" href="{% url 'admin:index' %}">Open Django admin</a>
+</div>
+
+<h2 class="section-title">People</h2>
+<div class="grid grid-4">
+  <div class="card"><h3>Total users</h3><p class="stat">{{ stats.total_users }}</p>
+    <p class="muted">{{ stats.customers }} customers &middot; {{ stats.providers }} providers</p></div>
+  <div class="card"><h3>Pending providers</h3><p class="stat">{{ stats.pending_providers }}</p>
+    <p class="muted">waiting for verification</p></div>
+  <div class="card"><h3>Approved providers</h3><p class="stat">{{ stats.approved_providers }}</p></div>
+</div>
+
+<h2 class="section-title">Marketplace</h2>
+<div class="grid grid-4">
+  <div class="card"><h3>Open requests</h3><p class="stat">{{ stats.open_requests }}</p>
+    <p class="muted">of {{ stats.total_requests }} total</p></div>
+  <div class="card"><h3>Bookings</h3><p class="stat">{{ stats.total_bookings }}</p>
+    <p class="muted">{{ stats.confirmed_bookings }} confirmed &middot; {{ stats.completed_bookings }} completed &middot; {{ stats.cancelled_bookings }} cancelled</p></div>
+  <div class="card"><h3>Reviews</h3><p class="stat">{{ stats.total_reviews }}</p>
+    <p class="muted">
+      {% if stats.average_rating %}average {{ stats.average_rating|floatformat:1 }} / 5{% else %}no reviews yet{% endif %}
+    </p></div>
+</div>
+
+<h2 class="section-title">Quick links</h2>
+<p>
+  <a href="{% url 'admin:accounts_providerprofile_changelist' %}">Verify providers</a> &middot;
+  <a href="{% url 'admin:marketplace_servicerequest_changelist' %}">Manage requests</a> &middot;
+  <a href="{% url 'admin:marketplace_review_changelist' %}">Reviews</a>
+</p>
+{% endblock %}
