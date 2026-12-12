@@ -5,7 +5,7 @@ from django.utils import timezone
 from accounts.models import VerificationStatus
 
 from ..models import Booking, BookingStatus, Offer, OfferStatus, RequestStatus, ServiceRequest
-
+from django.db.models import Avg, Count
 # a booking that is still "alive": waiting to happen, or already done
 ACTIVE_BOOKING_STATUSES = (BookingStatus.CONFIRMED, BookingStatus.COMPLETED)
 
@@ -59,7 +59,12 @@ def offers_for_request(service_request):
     return (
         Offer.objects.filter(service_request=service_request)
         .select_related("service_provider__user", "booking")
+        .annotate(
+            provider_rating=Avg("service_provider__offers__booking__review__rating"),
+            provider_reviews=Count("service_provider__offers__booking__review", distinct=True),
+        )
         .order_by("price", "id")
+
     )
 
 

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load rating_tags %}
 {% block title %}Request #{{ service_request.id }}{% endblock %}
 {% block content %}
 <div class="page-header">
@@ -31,12 +32,17 @@
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Provider</th><th>Experience</th><th>Price</th><th>Arrival</th><th>Status</th><th></th></tr>
+        <tr><th>Provider</th><th>Rating</th><th>Experience</th><th>Price</th><th>Arrival</th><th>Status</th><th></th></tr>
       </thead>
       <tbody>
         {% for offer in offers %}
           <tr>
-            <td>{{ offer.service_provider.user.get_full_name|default:offer.service_provider.user.username }}</td>
+            <td><a href="{% url 'provider_detail' offer.service_provider.pk %}">{{ offer.service_provider.user.get_full_name|default:offer.service_provider.user.username }}</a></td>
+            <td>
+              {% if offer.provider_reviews %}
+                <span class="stars">{{ offer.provider_rating|stars }}</span> {{ offer.provider_rating|floatformat:1 }} ({{ offer.provider_reviews }})
+              {% else %}<span class="muted">No reviews</span>{% endif %}
+            </td>
             <td>{{ offer.service_provider.experience }} yr</td>
             <td>{{ offer.price }}</td>
             <td>{{ offer.arrival_time|date:"d M Y, H:i" }}</td>
@@ -51,12 +57,6 @@
                   {% csrf_token %}
                   <button type="submit" class="btn btn-small">Accept</button>
                 </form>
-                <form method="post" action="{% url 'offer_reject' offer.pk %}" class="inline-form"
-                      data-confirm="Reject this offer?">
-                  {% csrf_token %}
-                  <button type="submit" class="btn btn-danger btn-small">Reject</button>
-                </form>
-              {% endif %}
                 <form method="post" action="{% url 'offer_reject' offer.pk %}" class="inline-form"
                       data-confirm="Reject this offer?">
                   {% csrf_token %}

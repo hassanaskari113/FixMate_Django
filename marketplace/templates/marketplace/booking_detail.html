@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load rating_tags %}
 {% block title %}Booking #{{ booking.id }}{% endblock %}
 {% block content %}
 <div class="page-header">
@@ -37,6 +38,15 @@
       </form>
     {% endif %}
     <a class="btn btn-danger" href="{% url 'booking_cancel' booking.pk %}">Cancel booking</a>
+  </div>
+{% endif %}
+
+{% if review %}
+  <h2 class="section-title">Review</h2>
+  {% include "marketplace/_review_card.html" with review=review %}
+{% elif can_review %}
+  <div class="section-title">
+    <a class="btn" href="{% url 'review_create' booking.pk %}">Leave a review</a>
   </div>
 {% endif %}
 {% endblock %}
