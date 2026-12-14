@@ -48,7 +48,7 @@ Python 3.10 or newer, pip, `venv`, and Git.
 
 ```bash
 # 1. get the code
-git clone <your-repository-url> fixmate
+git clone https://github.com/rabiamubeen06/FIXMATE_DJANGO.git fixmate
 cd fixmate
 
 # 2. virtual environment
