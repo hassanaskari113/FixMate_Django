@@ -1,5 +1,13 @@
 <footer class="footer">
-  <div class="container">
-    <p>&copy; {% now "Y" %} FixMate. Web Technologies project, BCSF24M029 and BCSF24M024.</p>
+  <div class="container footer-inner">
+    <div>
+      <a class="brand" href="{% url 'home' %}">Fix<span>Mate</span></a>
+      <div>Post a job, compare offers, book a verified pro.</div>
+    </div>
+    <nav class="footer-links">
+      <a href="{% url 'categories' %}">Services</a>
+      <a href="{% url 'about' %}">About</a>
+      {% if not user.is_authenticated %}<a href="{% url 'register' %}">Join</a>{% endif %}
+    </nav>
   </div>
 </footer>

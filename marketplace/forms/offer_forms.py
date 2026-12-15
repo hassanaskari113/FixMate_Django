@@ -21,6 +21,11 @@ class OfferForm(forms.Form):
         price = self.cleaned_data["price"]
         if price <= 0:
             raise forms.ValidationError("Price must be greater than zero.")
+        req = self.service_request
+        if not (req.min_budget <= price <= req.max_budget):
+            raise forms.ValidationError(
+                f"Your price must be between {req.min_budget} and {req.max_budget}."
+            )
         return price
 
     def clean_arrival_time(self):
