@@ -1,6 +1,7 @@
+{% load static %}
 <header class="navbar">
   <div class="container navbar-inner">
-    <a class="brand" href="{% url 'home' %}">Fix<span>Mate</span></a>
+    <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/logo-mark.svg' %}" alt="" width="32" height="32">Fix<span>Mate</span></a>
     <nav class="nav-links">
       <a href="{% url 'categories' %}">Services</a>
       <a href="{% url 'about' %}">About</a>

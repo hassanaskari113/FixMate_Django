@@ -1,7 +1,8 @@
+{% load static %}
 <footer class="footer">
   <div class="container footer-inner">
     <div>
-      <a class="brand" href="{% url 'home' %}">Fix<span>Mate</span></a>
+      <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/logo-mark.svg' %}" alt="" width="32" height="32">Fix<span>Mate</span></a>
       <div>Post a job, compare offers, book a verified pro.</div>
     </div>
     <nav class="footer-links">

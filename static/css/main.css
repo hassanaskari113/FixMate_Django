@@ -28,8 +28,7 @@ h1 { font-size: 2rem; } h2 { font-size: 1.45rem; } h3 { font-size: 1.15rem; }
   backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .navbar-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding-top: .7rem; padding-bottom: .7rem; }
 .brand { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--display); font-size: 1.5rem; font-weight: 800; color: var(--ink); letter-spacing: -.03em; }
-.brand::before { content: ""; width: 1.55rem; height: 1.55rem; border-radius: 7px; background: var(--signal);
-  box-shadow: inset 0 0 0 5px var(--teal); }
+.brand img { display: block; width: 2rem; height: 2rem; }
 .brand span { color: var(--teal); }
 .brand:hover { text-decoration: none; }
 .nav-links { display: flex; align-items: center; gap: .15rem; flex-wrap: wrap; font-size: .93rem; font-weight: 600; }
