@@ -27,8 +27,8 @@ A web-based service marketplace that connects **customers** who need a job done 
 | Backend | Django 5.2 LTS (MVT), Python 3.10+ |
 | Views | **Class-based views only**; role guards are mixins |
 | Templates | Django Template Language, HTML5 |
-| Styling | One plain CSS file using CSS variables (no Bootstrap or Tailwind) |
-| Client side | Vanilla JavaScript (3 small files) |
+| Styling | Two plain CSS files using CSS variables: `main.css` (base) and `theme.css` (visual theme and responsive rules). No Bootstrap or Tailwind |
+| Client side | Vanilla JavaScript (4 small files) |
 | Database | SQLite (development) |
 | Authentication | Django sessions (`authenticate`, `login`, `logout`) |
 | Images | Pillow |
@@ -36,6 +36,8 @@ A web-based service marketplace that connects **customers** who need a job done 
 
 `requirements.txt` contains exactly: `Django>=5.2,<5.3`, `Pillow`, `python-dotenv`.  
 Not used: Django REST Framework, JWT, Firebase, React/Angular/Vue, Bootstrap, Tailwind.
+
+Fonts (Geist, Playfair Display) load from Google Fonts and page photos load from Pexels, so both need an internet connection.
 
 ---
 
@@ -252,12 +254,16 @@ fixmate/                          project root
 │   └── templates/marketplace/    dashboards, requests, offers, bookings, reviews, stats
 │
 ├── templates/                    SHARED
-│   ├── base.html                 layout with {% block content %}
-│   └── partials/                 navbar, footer, messages, pagination, status badges
+│   ├── base.html                 main layout with {% block content %}
+│   ├── auth_base.html            photo and form layout for login and register
+│   ├── dashboard_base.html       sidebar layout for the three dashboards
+│   ├── admin/base_site.html      FixMate colours for Django admin
+│   └── partials/                 navbar, footer, messages, pagination, status badges, post-request button
 │
 ├── static/
-│   ├── css/main.css
-│   └── js/                       image_preview.js, confirm.js, form_helpers.js
+│   ├── css/                      main.css, theme.css
+│   ├── img/                      logo.svg, logo-mark.svg
+│   └── js/                       ui.js, image_preview.js, confirm.js, form_helpers.js
 └── media/                        uploads (not committed)
 ```
 
@@ -408,13 +414,30 @@ Every model is registered with `list_display`, `list_filter` and `search_fields`
 
 ## 13. User interface
 
-- One layout (`templates/base.html`) with partials (`_navbar`, `_footer`, `_messages`, `_pagination`, status badges).
-- Responsive with CSS Grid, Flexbox and media queries; colours come from CSS variables.
-- Navigation changes by role; lists show empty states; field errors appear beside fields; success and error banners use Django messages.
-- Vanilla JavaScript:
-  - `image_preview.js` shows thumbnails for file inputs marked `data-preview`.
-  - `confirm.js` asks "are you sure?" on forms marked `data-confirm`.
-  - `form_helpers.js` disables the submit button after a click (`data-loading`) and warns when min budget exceeds max.
+### Layouts
+- `base.html` is the main layout, with the `_navbar`, `_footer` and `_messages` partials.
+- `auth_base.html` (login, register) places a photo beside the form.
+- `dashboard_base.html` (customer, provider and staff dashboards) adds a sidebar.
+- `theme.css` loads after `main.css` and overrides it.
+
+### Navigation
+- Links change by role. Profile and Logout sit in the **Account** dropdown, with Verification added for providers.
+- At 1100px and below, the navbar becomes a menu button. The menu closes on a link tap, an outside tap or the Escape key.
+
+### Responsive design
+- Built with CSS Grid, Flexbox and media queries.
+- At 900px and below, columns stack and the dashboard sidebar is hidden, since the menu covers navigation.
+- At 640px and below, tables are shown as stacked cards with a label on each value.
+
+### Feedback and motion
+- Lists show empty states, field errors appear beside fields, and success and error banners use Django messages.
+- Sections fade in on scroll. This is turned off when the device asks for reduced motion.
+
+### JavaScript (vanilla)
+- `ui.js` runs the navbar, mobile menu, table labels and scroll effects.
+- `image_preview.js` shows thumbnails for file inputs marked `data-preview`.
+- `confirm.js` asks "are you sure?" on forms marked `data-confirm`.
+- `form_helpers.js` disables the submit button after a click (`data-loading`) and warns when min budget exceeds max.
 
 ---
 
@@ -432,6 +455,7 @@ Tests use `django.test.TestCase` and the test `Client`.
 | `marketplace/tests/test_requests.py` | Create with multiple images; min greater than max rejected; past urgency rejected; non-image rejected; another customer's request is 404; provider cannot create a request; expire action |
 | `marketplace/tests/test_matching.py` | Case-insensitive matching; hidden cases (wrong category, wrong area, non-Open); pending provider sees nothing; matching views |
 | `marketplace/tests/test_pages_render.py` | Dashboards show real counts; pending provider's dashboard hides matching requests |
+| `marketplace/tests/test_workflow.py` | The deal cycle: offer rules, accept and reject, cancel and complete, expiry, reviews, access by other users |
 
 ---
 
