@@ -29,6 +29,15 @@ class CustomerDashboardView(CustomerRequiredMixin, TemplateView):
         context["confirmed_bookings"] = Booking.objects.filter(
             offer__service_request__customer=user, status=BookingStatus.CONFIRMED
         ).count()
+        # lists for the "Received offers" and "Bookings" tables
+        context["recent_offers"] = Offer.objects.filter(
+            service_request__customer=user,
+            service_request__status=RequestStatus.OPEN,
+            status=OfferStatus.PENDING,
+        ).select_related("service_provider__user", "service_request__category").order_by("-id")[:5]
+        context["recent_bookings"] = Booking.objects.filter(
+            offer__service_request__customer=user
+        ).select_related("offer__service_provider__user", "offer__service_request__category").order_by("-id")[:5]
         return context
 
 
@@ -51,6 +60,14 @@ class ProviderDashboardView(ProviderRequiredMixin, TemplateView):
             offer__service_provider__user=user, status=BookingStatus.CONFIRMED
         ).count()
         context["rating"] = rating_summary(profile) if profile else None
+        bookings = Booking.objects.filter(offer__service_provider__user=user)
+        context["completed_jobs"] = bookings.filter(status=BookingStatus.COMPLETED).count()
+        context["my_bookings"] = bookings.select_related(
+            "offer__service_request__category", "offer__service_request__customer"
+        ).order_by("-id")[:5]
+        context["my_offers"] = Offer.objects.filter(service_provider__user=user).select_related(
+            "service_request__category"
+        ).order_by("-id")[:5]
         return context
 
 

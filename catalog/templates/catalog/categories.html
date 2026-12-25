@@ -1,21 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Services{% endblock %}
+{% block hero %}<header class="page-hero"><img src="https://images.pexels.com/photos/7220892/pexels-photo-7220892.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+<div><h1>Categories and <em>services</em></h1></div></header>{% endblock %}
 {% block content %}
-<h1>Categories and services</h1>
-<div class="grid grid-3">
-  {% for category in categories %}
-    <div class="card">
-      <h3>{{ category.name }}</h3>
-      <ul>
-        {% for service in category.services.all %}
-          <li>{{ service.name }}</li>
-        {% empty %}
-          <li class="muted">No services yet.</li>
-        {% endfor %}
-      </ul>
-    </div>
-  {% empty %}
-    <div class="empty-state">No categories available yet.</div>
-  {% endfor %}
-</div>
+<div class="lp-cards">{% for category in categories %}<article><img src="{% if category.name == 'Plumbing' %}https://images.pexels.com/photos/7220892/pexels-photo-7220892.jpeg?auto=compress&cs=tinysrgb&w=700{% elif category.name == 'Electrical' %}https://images.pexels.com/photos/5691588/pexels-photo-5691588.jpeg?auto=compress&cs=tinysrgb&w=700{% elif category.name == 'Carpentry' %}https://images.pexels.com/photos/9606949/pexels-photo-9606949.jpeg?auto=compress&cs=tinysrgb&w=700{% elif category.name == 'Appliance Repair' %}https://images.pexels.com/photos/35290684/pexels-photo-35290684.jpeg?auto=compress&cs=tinysrgb&w=700{% elif category.name == 'Painting' %}https://images.pexels.com/photos/6474205/pexels-photo-6474205.jpeg?auto=compress&cs=tinysrgb&w=700{% else %}https://images.pexels.com/photos/8486928/pexels-photo-8486928.jpeg?auto=compress&cs=tinysrgb&w=700{% endif %}" alt="" loading="lazy">
+<div><h3>{{ category.name }}</h3><p>{% for service in category.services.all %}{{ service.name }}{% if not forloop.last %}, {% endif %}{% empty %}No services yet.{% endfor %}</p><a class="pill" href="{% url 'categories' %}">See details</a></div></article>
+{% empty %}<div class="empty-state">No categories available yet.</div>{% endfor %}</div>
 {% endblock %}

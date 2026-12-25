@@ -1,42 +1,32 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 {% block title %}Customer Dashboard{% endblock %}
-{% block content %}
-<div class="page-header">
-  <h1>Welcome, {{ user.first_name|default:user.username }}</h1>
-  <a class="btn" href="{% url 'request_create' %}">+ New request</a>
+{% block links %}
+<a href="{% url 'customer_dashboard' %}">Overview</a>
+<a href="{% url 'request_create' %}">New request</a>
+<a href="{% url 'my_requests' %}">My requests</a>
+<a href="{% url 'customer_bookings' %}">My bookings</a>
+<a href="{% url 'categories' %}">Services</a>
+{% endblock %}
+{% block panel %}
+<div class="banner"><img src="https://images.pexels.com/photos/5691536/pexels-photo-5691536.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+  <h1>Welcome, <em>{{ user.first_name|default:user.username }}</em></h1>
+  <a class="btn" href="{% url 'request_create' %}">+ New request</a></div>
+<div class="grid grid-4">
+<div class="card"><h3>Total requests</h3><p class="stat">{{ total_requests }}</p></div>
+<div class="card"><h3>Open requests</h3><p class="stat">{{ open_requests }}</p></div>
+<div class="card"><h3>Offers waiting</h3><p class="stat">{{ pending_offers }}</p></div>
+<div class="card"><h3>Confirmed bookings</h3><p class="stat">{{ confirmed_bookings }}</p></div>
 </div>
-
-<div class="grid grid-3">
-  <div class="card"><h3>Total requests</h3><p class="stat">{{ total_requests }}</p></div>
-  <div class="card"><h3>Open requests</h3><p class="stat">{{ open_requests }}</p></div>
-  <div class="card">
-    <h3>Offers and bookings</h3>
-    <p><span class="stat">{{ pending_offers }}</span> offer{{ pending_offers|pluralize }} waiting for you</p>
-    <p><span class="stat">{{ confirmed_bookings }}</span> confirmed booking{{ confirmed_bookings|pluralize }}
-       &middot; <a href="{% url 'customer_bookings' %}">View bookings</a></p>
-  </div>
-</div>
-
 <h2 class="section-title">Recent requests</h2>
-{% if recent_requests %}
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>#</th><th>Category</th><th>Needed by</th><th>Status</th><th></th></tr></thead>
-      <tbody>
-        {% for r in recent_requests %}
-          <tr>
-            <td>{{ r.id }}</td>
-            <td>{{ r.category.name }}</td>
-            <td>{{ r.urgency|date:"d M Y, H:i" }}</td>
-            <td>{% include "partials/_request_status_badge.html" %}</td>
-            <td><a href="{% url 'request_detail' r.pk %}">View</a></td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  <p><a href="{% url 'my_requests' %}">See all requests &raquo;</a></p>
-{% else %}
-  <div class="empty-state">You have no requests yet.</div>
-{% endif %}
+{% if recent_requests %}<div class="table-wrap"><table><thead><tr><th>Category</th><th>Needed by</th><th>Status</th><th></th></tr></thead><tbody>
+{% for r in recent_requests %}<tr><td>{{ r.category.name }}</td><td>{{ r.urgency|date:"d M Y, H:i" }}</td><td>{% include "partials/_request_status_badge.html" %}</td><td><a href="{% url 'request_detail' r.pk %}">View</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty-state">You have no requests yet.</div>{% endif %}
+<h2 class="section-title">Received offers</h2>
+{% if recent_offers %}<div class="table-wrap"><table><thead><tr><th>Provider</th><th>Category</th><th>Price</th><th>Arrival</th><th></th></tr></thead><tbody>
+{% for o in recent_offers %}<tr><td>{{ o.service_provider.user.username }}</td><td>{{ o.service_request.category.name }}</td><td>{{ o.price }}</td><td>{{ o.arrival_time|date:"d M Y, H:i" }}</td><td><a href="{% url 'request_detail' o.service_request.pk %}">Compare</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty-state">No offers are waiting for you.</div>{% endif %}
+<h2 class="section-title">Bookings</h2>
+{% if recent_bookings %}<div class="table-wrap"><table><thead><tr><th>Category</th><th>Provider</th><th>Scheduled</th><th>Status</th><th></th></tr></thead><tbody>
+{% for b in recent_bookings %}<tr><td>{{ b.offer.service_request.category.name }}</td><td>{{ b.offer.service_provider.user.username }}</td><td>{{ b.scheduled_time|date:"d M Y, H:i" }}</td><td>{{ b.get_status_display }}</td><td><a href="{% url 'booking_detail' b.pk %}">View</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty-state">No bookings yet.</div>{% endif %}
 {% endblock %}

@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Provider Profile{% endblock %}
+{% block hero %}<header class="page-hero"><img src="https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+<div><span class="kicker">[Provider]</span><h1>{% if form.instance.pk %}Edit your <em>profile</em>{% else %}Set up your <em>profile</em>{% endif %}</h1></div></header>{% endblock %}
 {% block content %}
 <div class="card form-card">
-  <h1>{% if form.instance.pk %}Edit your provider profile{% else %}Set up your provider profile{% endif %}</h1>
   <p class="muted">An admin must approve your profile before you can see customer requests.</p>
   <form method="post" data-loading>
     {% csrf_token %}

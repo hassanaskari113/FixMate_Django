@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block footer %}{% endblock %}
+{% block main_class %}dash{% endblock %}
+{% block content %}
+<aside class="side">
+  <a class="side-logo" href="{% url 'home' %}">FixMate</a>
+  {% block links %}{% endblock %}
+  <a href="{% url 'profile' %}">Profile</a>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Logout</button></form>
+</aside>
+<div class="dash-body">{% block panel %}{% endblock %}</div>
+{% endblock %}

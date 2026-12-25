@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% load rating_tags %}
 {% block title %}Booking #{{ booking.id }}{% endblock %}
-{% block content %}
-<div class="page-header">
-  <h1>Booking #{{ booking.id }} {% include "partials/_booking_status_badge.html" with booking=booking %}</h1>
+{% block hero %}<header class="page-hero"><img src="https://images.pexels.com/photos/17063686/pexels-photo-17063686.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+<div><h1>Booking <em>#{{ booking.id }}</em> {% include "partials/_booking_status_badge.html" with booking=booking %}</h1>
   {% if is_customer %}
     <a class="btn btn-outline" href="{% url 'customer_bookings' %}">&laquo; My bookings</a>
   {% else %}
     <a class="btn btn-outline" href="{% url 'provider_bookings' %}">&laquo; My bookings</a>
   {% endif %}
-</div>
+</div></header>{% endblock %}
+{% block content %}
 
 <div class="card">
   <dl class="detail-list">

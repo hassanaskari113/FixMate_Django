@@ -6,28 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}FixMate{% endblock %} | FixMate</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'img/logo-mark.svg' %}">
-  <meta name="theme-color" content="#0a3f3d">
+  <meta name="theme-color" content="#0f2e22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
-  {% include "partials/_navbar.html" %}
+  {% block navbar %}{% include "partials/_navbar.html" %}{% endblock %}
 
-  <main class="container">
+  {% block hero %}{% endblock %}
+  <main class="{% block main_class %}container{% endblock %}">
     {% include "partials/_messages.html" %}
     {% block content %}{% endblock %}
   </main>
 
-  {% include "partials/_footer.html" %}
+  {% block footer %}{% include "partials/_footer.html" %}{% endblock %}
 
+  <script src="{% static 'js/ui.js' %}"></script>
   <script src="{% static 'js/image_preview.js' %}"></script>
   <script src="{% static 'js/confirm.js' %}"></script>
   <script src="{% static 'js/form_helpers.js' %}"></script>
   <script>
     // Highlight the navbar link for the current page
-    document.querySelectorAll(".nav-links a:not(.btn)").forEach(function (a) {
+    document.querySelectorAll(".nav-links a:not(.btn), .side a").forEach(function (a) {
       if (a.pathname === location.pathname) a.setAttribute("aria-current", "page");
     });
   </script>

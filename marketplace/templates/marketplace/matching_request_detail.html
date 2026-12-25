@@ -1,12 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Request #{{ service_request.id }}{% endblock %}
-{% block content %}
-<div class="page-header">
-  <h1>Request #{{ service_request.id }}
-    {% if service_request.already_offered %}{% include "partials/_status_badge.html" with label="Offer submitted" kind="info" %}{% endif %}
-  </h1>
+{% block hero %}<header class="page-hero"><img src="https://images.pexels.com/photos/7220892/pexels-photo-7220892.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+<div><h1>Request <em>#{{ service_request.id }}</em></h1>
   <a class="btn btn-outline" href="{% url 'matching_requests' %}">&laquo; Matching requests</a>
-</div>
+</div></header>{% endblock %}
+{% block content %}
 
 <div class="card">
   <dl class="detail-list">

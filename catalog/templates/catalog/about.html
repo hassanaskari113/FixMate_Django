@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block title %}About{% endblock %}
+{% block main_class %}lp{% endblock %}
+{% block hero %}<header class="page-hero"><img src="https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+<div><h1>About <em>FixMate</em></h1></div></header>{% endblock %}
 {% block content %}
-<div class="card">
-  <h1>About FixMate</h1>
-  <p>FixMate is a service marketplace that connects customers with service providers.</p>
-  <ol>
-    <li>A customer posts a request with budget, urgency and location.</li>
-    <li>Verified providers who serve that category and area send offers.</li>
-    <li>The customer accepts one offer, which creates a booking.</li>
-    <li>After the job, the customer leaves a review.</li>
-  </ol>
-</div>
+<section class="wrap about"><span>About Us</span><p class="lead"><em>FixMate</em> is a service marketplace that connects customers with service providers. <span>You post the job, verified providers send offers, and you choose.</span></p></section>
+<section class="wrap process" id="how"><div><span class="chip">Process</span><h2>How it <em>works</em></h2></div><ol>
+<li><img src="https://images.pexels.com/photos/7220892/pexels-photo-7220892.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy"><div><h3>01. Post a service request</h3><p>Choose a category, describe the job and set your budget and date.</p></div></li>
+<li><img src="https://images.pexels.com/photos/5691588/pexels-photo-5691588.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy"><div><h3>02. Receive provider offers</h3><p>Verified providers in your area send a price and arrival time.</p></div></li>
+<li><img src="https://images.pexels.com/photos/9606949/pexels-photo-9606949.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy"><div><h3>03. Compare and accept</h3><p>Accept one offer and your booking is created.</p></div></li>
+<li><img src="https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy"><div><h3>04. Complete the service</h3><p>Mark the job complete, then leave a review.</p></div></li>
+</ol></section>
 {% endblock %}

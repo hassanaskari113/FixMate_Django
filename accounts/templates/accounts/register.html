@@ -1,8 +1,9 @@
-{% extends "base.html" %}
+{% extends "auth_base.html" %}
 {% block title %}Register{% endblock %}
-{% block content %}
+{% block photo %}<img src="https://images.pexels.com/photos/5691588/pexels-photo-5691588.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="">{% endblock %}
+{% block form %}
 <div class="card form-card">
-  <h1>Create your account</h1>
+  <h1>Create your <em>account</em></h1>
   <form method="post" enctype="multipart/form-data" data-loading>
     {% csrf_token %}
     {{ form.as_div }}

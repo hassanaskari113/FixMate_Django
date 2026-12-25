@@ -1,51 +1,27 @@
 {% extends "base.html" %}
 {% block title %}Home{% endblock %}
+{% block main_class %}lp{% endblock %}
 {% block content %}
-<section class="hero">
-  <div>
-    <h1>Home repairs, sorted by people who show up.</h1>
-    <p>Describe the job once. Verified providers in your area send offers, and you pick the one that fits your price and schedule.</p>
-    <div class="hero-actions">
-      {% if not user.is_authenticated %}
-        <a class="btn" href="{% url 'register' %}">Post your first job</a>
-        <a class="btn btn-outline" href="{% url 'login' %}">Log in</a>
-      {% else %}
-        <a class="btn" href="{% url 'categories' %}">Browse services</a>
-      {% endif %}
-    </div>
-  </div>
-  <ol class="hero-steps">
-    <li><div><strong>Post the job</strong><span>Add details, photos, budget and timing.</span></div></li>
-    <li><div><strong>Compare offers</strong><span>See each provider's price, arrival time and rating.</span></div></li>
-    <li><div><strong>Book and review</strong><span>Accept one offer, get the work done, rate the result.</span></div></li>
-  </ol>
-</section>
-
-<h2>Popular categories</h2>
-<div class="grid grid-3">
-  {% for category in categories %}
-    <div class="card">
-      <div class="cat-mark">{{ category.name|slice:":1" }}</div>
-      <h3>{{ category.name }}</h3>
-      <ul>
-        {% for service in category.services.all|slice:":3" %}
-          <li>{{ service.name }}</li>
-        {% endfor %}
-      </ul>
-    </div>
-  {% empty %}
-    <div class="empty-state">No categories yet. Run <code>python manage.py seed_data</code>.</div>
-  {% endfor %}
-</div>
-<p class="section-title"><a href="{% url 'categories' %}">See all services &raquo;</a></p>
-
-{% if not user.is_authenticated %}
-<section class="pro-band">
-  <div>
-    <h2>Are you a service professional?</h2>
-    <p>Register as a provider, get verified, and see jobs that match your skills and area.</p>
-  </div>
-  <a class="btn" href="{% url 'register' %}">Join as a provider</a>
-</section>
-{% endif %}
+<section class="lp-hero"><img src="https://images.pexels.com/photos/5691536/pexels-photo-5691536.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Worker measuring beside a radiator at home">
+<div><h1>Your Home,<br>Our <em>Expertise.</em></h1><p>Find trusted local professionals for all your home repair and maintenance needs.</p>
+{% include "partials/_post_cta.html" %}<a class="lp-link" href="#services">Explore Services</a></div></section>
+<section class="wrap about"><span>About Us</span><p class="lead">At <em>FixMate</em> you describe the job once, and verified providers in your area answer with offers. <span>You compare price and arrival time, then decide who comes to your door.</span></p></section>
+<section class="wrap split"><figure><img src="https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Plumber repairing a pipe" loading="lazy"><figcaption><img src="https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=400" alt=""><div><strong>Verified first</strong><p>An admin approves each provider before they can send offers.</p></div></figcaption></figure>
+<div><span class="chip">Why FixMate</span><h2>It’s not just a <em>repair</em></h2><ul class="rules"><li>Only approved providers can send offers.</li><li>Every offer states a price and an arrival time.</li><li>You choose which offer to accept.</li><li>Every job is a booking you can review.</li></ul></div></section>
+<section class="wrap" id="services"><h2 class="center">Services designed to keep your <em>home working</em></h2>
+<div class="lp-cards">{% for category in categories %}<article><img src="{% if category.name == 'Plumbing' %}https://images.pexels.com/photos/7220892/pexels-photo-7220892.jpeg?auto=compress&cs=tinysrgb&w=700{% elif category.name == 'Electrical' %}https://images.pexels.com/photos/5691588/pexels-photo-5691588.jpeg?auto=compress&cs=tinysrgb&w=700{% elif category.name == 'Carpentry' %}https://images.pexels.com/photos/9606949/pexels-photo-9606949.jpeg?auto=compress&cs=tinysrgb&w=700{% elif category.name == 'Appliance Repair' %}https://images.pexels.com/photos/35290684/pexels-photo-35290684.jpeg?auto=compress&cs=tinysrgb&w=700{% elif category.name == 'Painting' %}https://images.pexels.com/photos/6474205/pexels-photo-6474205.jpeg?auto=compress&cs=tinysrgb&w=700{% else %}https://images.pexels.com/photos/8486928/pexels-photo-8486928.jpeg?auto=compress&cs=tinysrgb&w=700{% endif %}" alt="" loading="lazy">
+<div><h3>{{ category.name }}</h3><p>{% for service in category.services.all %}{{ service.name }}{% if not forloop.last %}, {% endif %}{% empty %}No services yet.{% endfor %}</p><a class="pill" href="{% url 'categories' %}">See details</a></div></article>
+{% empty %}<div class="empty-state">No categories available yet.</div>{% endfor %}</div></section>
+<section class="wrap"><span class="chip">Core Values</span><h2>Why customers can <em>choose with confidence</em></h2><div class="alt">
+<article><h3>Your budget, up front</h3><p>Offers stay within the price range you set.</p></article><img src="https://images.pexels.com/photos/9606949/pexels-photo-9606949.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hands using tools" loading="lazy">
+<article><h3>Show the problem</h3><p>Add photos so providers know what to expect.</p></article><img src="https://images.pexels.com/photos/17063686/pexels-photo-17063686.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Handyman on a ladder" loading="lazy"></div></section>
+<section class="wrap process" id="how"><div><span class="chip">Process</span><h2>How it <em>works</em></h2></div><ol>
+<li><img src="https://images.pexels.com/photos/7220892/pexels-photo-7220892.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy"><div><h3>01. Post a service request</h3><p>Choose a category, describe the job and set your budget and date.</p></div></li>
+<li><img src="https://images.pexels.com/photos/5691588/pexels-photo-5691588.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy"><div><h3>02. Receive provider offers</h3><p>Verified providers in your area send a price and arrival time.</p></div></li>
+<li><img src="https://images.pexels.com/photos/9606949/pexels-photo-9606949.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy"><div><h3>03. Compare and accept</h3><p>Accept one offer and your booking is created.</p></div></li>
+<li><img src="https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy"><div><h3>04. Complete the service</h3><p>Mark the job complete, then leave a review.</p></div></li>
+</ol></section>
+<section class="lp-cta"><img src="https://images.pexels.com/photos/17063686/pexels-photo-17063686.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="" loading="lazy"><div><h2>Something need <em>fixing?</em></h2>{% include "partials/_post_cta.html" %}</div></section>
+{% if not user.is_authenticated %}<section class="container lp-sec"><div class="pro-band"><div><h2>Are you a service professional?</h2><p>Get verified and see jobs that match your skills and area.</p></div>
+<a class="btn" href="{% url 'register' %}">Join as a provider</a></div></section>{% endif %}
 {% endblock %}

@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% block title %}New Request{% endblock %}
+{% block hero %}<header class="page-hero"><img src="https://images.pexels.com/photos/5691536/pexels-photo-5691536.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+<div><h1>Post a <em>service request</em></h1></div></header>{% endblock %}
 {% block content %}
-<div class="card form-card">
-  <h1>Post a service request</h1>
+<div class="card form-card request-card">
   <form method="post" enctype="multipart/form-data" data-loading>
     {% csrf_token %}
     {{ form.as_div }}

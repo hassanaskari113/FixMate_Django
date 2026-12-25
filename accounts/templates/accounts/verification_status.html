@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Verification Status{% endblock %}
+{% block hero %}<header class="page-hero"><img src="https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+<div><span class="kicker">[Provider]</span><h1>Verification <em>status</em></h1></div></header>{% endblock %}
 {% block content %}
 <div class="card form-card">
-  <h1>Verification status</h1>
   {% if not profile %}
     <div class="empty-state">
       <p>You have not created a provider profile yet.</p>

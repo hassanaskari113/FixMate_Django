@@ -1,10 +1,14 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 {% block title %}Statistics{% endblock %}
-{% block content %}
-<div class="page-header">
-  <h1>Platform statistics</h1>
-  <a class="btn btn-outline" href="{% url 'admin:index' %}">Open Django admin</a>
-</div>
+{% block links %}
+<a href="{% url 'staff_stats' %}">Statistics</a>
+<a href="{% url 'admin:index' %}">Django admin</a>
+<a href="{% url 'categories' %}">Services</a>
+{% endblock %}
+{% block panel %}
+<div class="banner"><img src="https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+  <h1>Platform <em>statistics</em></h1>
+  <a class="btn" href="{% url 'admin:index' %}">Open Django admin</a></div>
 
 <h2 class="section-title">People</h2>
 <div class="grid grid-4">

@@ -1,4 +1,4 @@
-"""Business rules for bookings (Section 11.6)."""
+
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
